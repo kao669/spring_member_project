@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>회원 상세 조회</title>
+<link rel="stylesheet" href="">
+</head>
+<body>
+	<div class="container">
+		<h2>회원 상세 조회</h2>
+		<form id="detailForm" method="post">
+			<input type="hidden" name="id" th:value="${member.id}">
+			<table class="info-table">
+				<tbody>
+					<tr>
+						<th>아이디</th>
+						<td th:text="${member.id}">아이디</td>
+					</tr>
+					<tr>
+						<th>비밀번호</th>
+						<td>
+							<input type="text" name="pwd" th:value="${member.pwd}" required>
+						</td>
+					</tr>
+					<tr>
+						<th>주소</th>
+						<td>
+							<input type="text" name="addr" th:value="${member.addr}" required>
+						</td>
+					</tr>
+					<tr>
+						<th>연락처</th>
+						<td>
+							<input type="text" name="tel" th:value="${member.tel}" required>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<div style="margin-top: 10px;">
+				<a th:href="@{/member/openMemberList.do}" class="btn btn-secondary" style="margin-right: 10px;">목록으로</a>
+				<button type="button" class="btn" onclick="sumbmitForm('/member/updateMember.do')">수정</button>
+				<button type="button" class="btn" onclick="sumbmitForm('/member/deleteMember.do')">삭제</button>
+			</div>
+		</form>
+	</div>
+	
+	<script>
+		function sumbmitForm(actionPath) {
+			let form = document.getElementById("detailForm");
+			
+			if(actionPath.includes("deleteMember.do")) {
+				if(!confirm("정말로 이 부서를 삭제하시겠습니까?")) {
+					return;
+				}
+			}
+			
+			form.action = actionPath;
+			form.submit();
+		}
+	</script>
+</body>
+</html>

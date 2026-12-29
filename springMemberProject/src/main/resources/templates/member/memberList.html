@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>회원목록</title>
+</head>
+<link rel="stylesheet" href="">
+<body>
+	<div class="container">
+		<h2>회원 목록</h2>
+		<table class="">
+			<colgroup>
+				<col width="15%">
+				<col width="15%">
+				<col width="*">
+				<col width="15%">
+			</colgroup>
+			<thead>
+				<tr>
+					<th>아이디</th>
+					<th>비밀번호</th>
+					<th>주소</th>
+					<th>연락처</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:if="${#lists.isEmpty(memberList)}">
+					<td colspan="3" style="text-align: center;">
+						조회된 결과가 없습니다.
+					</td>
+				</tr>
+				<tr th:each="member: ${memberList}">
+					<td class="id" style="padding-left: 30px;">
+						<a th:href="@{/member/openMemberDetail.do(id=${member.id})}" th:text="${member.id}">아이디</a>
+					</td>
+					<td th:text="${member.pwd}">비밀번호</td>
+					<td th:text="${member.addr}">주소</td>
+					<td th:text="${member.tel}">연락처</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<a th:href="@{/member/openMemberWrite.do}" class="btn">회원 추가</a>
+</body>
+</html>
